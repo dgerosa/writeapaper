@@ -1,0 +1,90 @@
+% Astronomy and Computing (Elsevier, author--year citations).
+% Layout from the source of arXiv:2509.00159.
+\documentclass[final,5p,times,twocolumn,authoryear]{elsarticle}
+
+\usepackage{geometry}
+\geometry{textwidth=495pt,centering}
+
+\usepackage{amssymb,amsmath,verbatim,mathtools,needspace,enumitem,etoolbox,graphicx,physics,microtype,afterpage,bigints,gensymb,tabularx,xspace}
+\usepackage[dvipsnames, usenames]{xcolor}
+\usepackage{booktabs,array}
+\definecolor{linkcolor}{rgb}{0.0,0.3,0.5}
+\definecolor{dodgerblue}{HTML}{1E90FF}
+\usepackage[unicode, colorlinks=true, linkcolor=linkcolor, citecolor=linkcolor, filecolor=linkcolor,urlcolor=linkcolor]{hyperref}
+\usepackage[all]{hypcap}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{orcidlink}
+
+\interfootnotelinepenalty=10000
+\newcommand{\ssim}{\mathchar"5218\relax\,}
+\newcommand{\ttimes}{\!\times\!\relax}
+\renewcommand{\vec}[1]{\mathbf{#1}}
+
+\renewcommand{\labelenumi}{\theenumi}
+\renewcommand{\theenumi}{(\roman{enumi})}
+
+%\usepackage{draftwatermark}\SetWatermarkText{Draft} \SetWatermarkScale{4} \SetWatermarkAngle{30}
+%\journal{Astronomy and Computing}
+
+\newcommand{\dg}[1]{{\color{RedOrange}DG: #1}}
+
+
+\begin{document}
+
+\begin{frontmatter}
+
+\newcommand{\papertitle}{Write a paper}
+\title{\papertitle}
+% Update PDF author metadata when editing the author list.
+\hypersetup{pdftitle={\papertitle},pdfauthor={Davide Gerosa and friends}}
+
+\author[milan,infn]{Davide Gerosa$\,$\orcidlink{0000-0002-0933-3579}}
+\ead{davide.gerosa@unimib.it}
+
+\author{friends}
+
+\affiliation[milan]{organization={Dipartimento di Fisica ``G. Occhialini'', Universit\`a degli Studi di Milano-Bicocca},
+    addressline={Piazza della Scienza 3},
+    city={Milano},
+    postcode={20126},
+    country={Italy}}
+\affiliation[infn]{organization={INFN, Sezione di Milano-Bicocca},
+    addressline={Piazza della Scienza 3},
+    city={Milano},
+    postcode={20126},
+    country={Italy}}
+
+\begin{abstract}
+
+I'm an abstract.
+
+\end{abstract}
+
+%\begin{keyword}
+%Gravitational waves \sep Black holes
+%\end{keyword}
+
+\end{frontmatter}
+
+
+\section{Introduction}
+
+I'm a section \citep{2016PhRvL.116f1102A}.
+
+
+\section*{Acknowledgements}
+
+We thank people and grants.
+
+\section*{Data availability}
+
+Our data are somewhere.
+
+%\appendix
+
+\bibliographystyle{elsarticle-authoryear-links}
+\bibliography{draft}
+
+
+\end{document}
