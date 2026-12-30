@@ -21,10 +21,11 @@ If you need some common journal abbreviations, you can copy `more/journals.sty` 
 #### Available templates
 The `template` directories contains tex classes for some of the journals I commonly use:
 
-- **A&A**: Astronomy & Astrophysics
-- **APJ**: Astrophysical Journal
-- **CQG**: Classical and Quantum Gravity
-- **MNRAS**: Monthly Notices of the Royal Astronomical Society
-- **OJA**: Open Journal of Astrophysics
-- **PRD**: Physical Review D
-- **PRL**: Physical Review Letters
+- Astronomy and Astrophysics
+- Astronomy and Computing
+- Astrophysical Journal
+- Classical and Quantum Gravity
+- Monthly Notices of the Royal Astronomical Society
+- Open Journal of Astrophysics
+- Physical Review D
+- Physical Review Letters
