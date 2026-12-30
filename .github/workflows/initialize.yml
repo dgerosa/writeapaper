@@ -1,0 +1,33 @@
+name: Initialize repository
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  initialize:
+    if: github.event.created
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Update README
+        run: |
+          sed -i "s|github.com/dgerosa/writeapaper/blob/build/|github.com/${GITHUB_REPOSITORY}/blob/build/|g" README.md
+          sed -i "s|^# writeapaper$|# ${GITHUB_REPOSITORY##*/}|" README.md
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "Initialize repository from template"
+            git push
+          fi
