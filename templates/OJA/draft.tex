@@ -1,0 +1,90 @@
+\documentclass[twocolumn,twocolappendix,numberedappendix]{openjournal}
+
+\usepackage[dvipsnames]{xcolor}
+\definecolor{linkcolor}{rgb}{0.0,0.3,0.5}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage{pifont}
+\usepackage{multirow}
+\usepackage{soul}
+\usepackage[unicode, colorlinks=true, linkcolor=linkcolor, citecolor=linkcolor, filecolor=linkcolor, urlcolor=linkcolor, pdfusetitle]{hyperref}
+\usepackage[all]{hypcap}
+\usepackage{orcidlink}
+\usepackage{placeins}
+
+\newcommand\Msun{\mathrm{M}_\odot}
+\newcommand\Rsun{\mathrm{R}_\odot}
+\newcommand\Zsun{\mathrm{Z}_\odot}
+\newcommand{\Mchirp}{\mathcal{M}_\mathrm{c}}
+
+\newcommand\dg[1]{{\color{cyan}DG: #1}}
+
+\newcommand{\milan}{Dipartimento di Fisica ``G. Occhialini'',
+Universit\`a degli Studi di Milano-Bicocca, Piazza della Scienza 3, 20126 Milano, Italy}
+\newcommand{\infn}{INFN, Sezione di Milano-Bicocca,
+Piazza della Scienza 3, 20126 Milano, Italy}
+
+% Fix clash between revtex4-1 (loaded by openjournal) and recent versions of longtable
+\makeatletter
+\expandafter\let\csname longtable*\endcsname\relax
+\expandafter\let\csname endlongtable*\endcsname\relax
+\makeatother
+
+% Numbered affiliations (revtex's superscriptaddress, which openjournal does not expose)
+% and symbol-marked email footnotes (openjournal otherwise leaves them unmarked)
+\makeatletter
+\clo@superscriptaddress
+% Reduce the space between title and authors (openjournal hard-codes ~0.5in)
+\def\frontmatter@title@below{\vspace*{0.2in}}
+\def\frontmatter@footnote#1{%
+ \begingroup
+  \@booleanfalse\temp@sw
+  \def\@tempa{#1}%
+  \let\@tempb\@empty
+  \def\@TBN@opr{\y@match\@tempa}%
+  \@FMN@list
+  \temp@sw{\expandafter\frontmatter@footnotemark\expandafter{\@tempb}}{%
+   \stepcounter\@mpfn
+   \expandafter\expandafter\expandafter\frontmatter@foot@mark
+   \expandafter\expandafter\expandafter{\expandafter\the\csname c@\@mpfn\endcsname}{#1}}%
+ \endgroup
+}
+\makeatother
+
+\begin{document}
+
+\title{Write a paper}
+
+\author{Davide Gerosa$\,$\orcidlink{0000-0002-0933-3579}}
+\email{davide.gerosa@unimib.it}
+\affiliation{\milan}
+\affiliation{\infn}
+
+\author{Second Author}
+\affiliation{\milan}
+
+\begin{abstract}
+I'm an abstract.
+\end{abstract}
+
+\keywords{Gravitational waves}
+
+\maketitle
+
+\section{Introduction}
+
+I'm a section \citep{2016PhRvL.116f1102A}.
+
+\section*{Acknowledgments}
+
+We thank people and grants.
+
+% \begin{appendix}
+% \section{Additional details}
+% \end{appendix}
+
+\bibliographystyle{yahapj_edited}
+\bibliography{draft}
+
+\end{document}
